@@ -37,18 +37,6 @@ document.querySelectorAll(".hotspot:not(.hotspot--egg)").forEach((spot) => {
   spot.addEventListener("contextmenu", (event) => event.preventDefault());
 });
 
-// Phone → PharmaSnap case study
-const phoneSpot = document.querySelector(".hotspot--phone");
-phoneSpot.addEventListener("click", (event) => {
-  const target = document.querySelector(phoneSpot.hash);
-  if (!target) return; // TODO: #pharmasnap doesn't exist yet
-  event.preventDefault();
-  target.scrollIntoView({ behavior: scrollBehavior() });
-  history.pushState(null, "", phoneSpot.hash);
-  if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-  target.focus({ preventScroll: true });
-});
-
 // Notebook → sketch lightbox with a swipeable carousel
 const notebookSpot = document.querySelector(".hotspot--notebook");
 const sketchDialog = document.getElementById("sketch-dialog");

@@ -1,0 +1,464 @@
+/* ==========================================================
+   Work — sticky mini "about me" panel beside the case-study cards.
+   The featured PharmaSnap card holds the interactive desk
+   (see workstation.css).
+   ========================================================== */
+
+/* Reset the legacy section/h2/p styles from style.css */
+.work {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+.work p {
+  margin: 0;
+  color: inherit;
+}
+
+.work h2,
+.work h3 {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.work-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 64px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---------- side panel ---------- */
+
+.work-panel {
+  position: sticky;
+  top: 24px;
+  min-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.panel-portrait img {
+  display: block;
+  width: 104px;
+  height: 104px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sky);
+  object-fit: cover;
+}
+
+.work .panel-name {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.work .panel-quote {
+  margin-top: 18px;
+  color: var(--burgundy);
+  font-family: var(--font-hand);
+  font-size: 28px;
+  line-height: 1.15;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.panel-roles {
+  list-style: none;
+  font-size: 15px;
+}
+
+.panel-roles li + li {
+  margin-top: 14px;
+}
+
+.role-org {
+  display: block;
+  font-weight: 600;
+}
+
+.role-title {
+  display: block;
+  color: var(--graphite);
+}
+
+.panel-roles .is-past .role-org {
+  color: var(--graphite);
+}
+
+.random-stuff {
+  margin-top: auto;
+  padding: 18px 20px 12px;
+  border: 2px dashed var(--pencil);
+  border-radius: 12px;
+}
+
+.work .random-title {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.random-stuff p {
+  margin: 8px 0 4px;
+  color: var(--graphite);
+  font-size: 15px;
+}
+
+.random-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+.random-link:focus-visible,
+.case-link:focus-visible,
+a.case-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- cards ---------- */
+
+.work-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.case-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 5px 5px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 200ms var(--spring), box-shadow 200ms var(--spring);
+}
+
+.case-card--split {
+  height: 420px;
+}
+
+.case-card--featured {
+  container: featured / inline-size;
+  grid-column: 1 / -1;
+}
+
+/* Placeholder sketch → shipped split until the real images exist */
+.case-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.art-sketch,
+.art-shipped {
+  display: grid;
+  place-items: center;
+  padding-bottom: 20%;
+}
+
+.art-sketch {
+  border-right: 2px dashed var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgb(62 85 102 / 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(62 85 102 / 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--graphite);
+  font-family: var(--font-hand);
+  font-size: 26px;
+}
+
+.art-shipped {
+  background: var(--sky);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- paper label ---------- */
+
+.case-label {
+  position: absolute;
+  z-index: 3;
+  left: 20px;
+  bottom: 24px;
+  width: min(330px, calc(100% - 40px));
+  padding: 18px 20px 16px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 200ms var(--spring);
+}
+
+/* Translucent tape across the top edge */
+.case-label::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 88px;
+  height: 20px;
+  margin-left: -44px;
+  background: rgb(244 182 63 / 0.8);
+  transform: rotate(-1.5deg);
+}
+
+.work .case-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.work .case-outcome,
+.work .case-line {
+  margin: 8px 0 12px;
+  color: var(--graphite);
+  font-size: 15px;
+}
+
+.case-outcome strong {
+  color: var(--burgundy);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.tag-pill {
+  padding: 2px 10px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tag-pill--marigold { background: #FCE6A6; }
+.tag-pill--sky      { background: var(--sky); }
+.tag-pill--outline  { background: #fff; border-color: var(--ink); }
+
+.featured-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+/* Featured label sits under the desk by default, and only moves onto it
+   when the card is wide enough to keep clear of the phone (ends 36.5%)
+   and notebook (starts 68%) hotspots */
+.case-label--featured {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: auto;
+  margin: 22px 20px 20px;
+}
+
+@container featured (min-width: 820px) {
+  .case-label--featured {
+    position: absolute;
+    left: 37%;
+    bottom: 4%;
+    width: 30.5%;
+    margin: 0;
+  }
+}
+
+/* The card clips the desk, so edge hotspots draw their focus ring inside */
+.case-card--featured :is(.hotspot--matcha, .hotspot--notebook, .hotspot--egg):focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- hover / focus: card lifts, label straightens ---------- */
+
+a.case-card:focus-visible,
+.case-card--featured:has(.case-link:focus-visible) {
+  transform: translateY(-6px);
+  box-shadow: 8px 11px 0 var(--ink);
+}
+
+a.case-card:focus-visible .case-label,
+.case-card--featured:has(.case-link:focus-visible) .case-label {
+  transform: translateY(-4px) rotate(0deg);
+}
+
+/* The featured card only lifts from its label, so the desk doesn't move under the hotspots */
+@media (hover: hover) {
+  a.case-card:hover,
+  .case-card--featured:has(.case-label:hover) {
+    transform: translateY(-6px);
+    box-shadow: 8px 11px 0 var(--ink);
+  }
+
+  a.case-card:hover .case-label,
+  .case-card--featured:has(.case-label:hover) .case-label {
+    transform: translateY(-4px) rotate(0deg);
+  }
+}
+
+/* Two 300px cards need ~624px: stack them where the cards column is narrower */
+@media (min-width: 1024px) and (max-width: 1083px), (max-width: 699px) {
+  .work-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 700–1023px: intro strip above the cards ---------- */
+
+@media (max-width: 1023px) {
+  .work-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 48px 32px;
+  }
+
+  /* Let the panel's pieces join the grid so "random stuff" can drop below the cards */
+  .work-panel {
+    display: contents;
+  }
+
+  .panel-intro,
+  .panel-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  .work .panel-name,
+  .work .panel-quote {
+    margin-top: 0;
+  }
+
+  .panel-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+
+  .panel-roles li + li {
+    margin-top: 0;
+  }
+
+  .random-stuff {
+    order: 1;
+  }
+}
+
+/* ---------- < 700px: one column ---------- */
+
+@media (max-width: 699px) {
+  .work-inner {
+    gap: 24px;
+    padding: 40px 16px;
+  }
+
+  .panel-intro {
+    flex-wrap: nowrap;
+    gap: 20px;
+  }
+
+  .panel-heading {
+    display: block;
+  }
+
+  .panel-portrait img {
+    width: 88px;
+    height: 88px;
+  }
+
+  .work .panel-name {
+    font-size: 40px;
+  }
+
+  .work .panel-quote {
+    margin-top: 12px;
+    font-size: 24px;
+  }
+
+  .case-card--split {
+    height: 360px;
+  }
+}
+
+/* ---------- reduced motion: no lift or rotation changes ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .case-card,
+  .case-label {
+    transition: none;
+  }
+
+  /* Doubled classes outrank the :hover / :has() lift rules above */
+  .work .case-card.case-card {
+    transform: none;
+  }
+
+  .work .case-card.case-card .case-label.case-label {
+    transform: rotate(var(--tilt, 0deg));
+  }
+}

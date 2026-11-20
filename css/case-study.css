@@ -1,0 +1,204 @@
+/* ==========================================================
+   Case study pages — shared template.
+   Tokens and the nav come from nav.css; this replaces style.css
+   (the legacy dark theme) on these pages.
+   ========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.case {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 5vw, 32px) 80px;
+}
+
+.case a {
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+.case a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- hero ---------- */
+
+.case-hero {
+  padding: 24px 0 40px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.case-hero h1 {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 24px;
+  margin-top: 28px;
+  font-size: 15px;
+}
+
+.case-facts dt {
+  color: var(--graphite);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.key-number {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 10px 18px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--graphite);
+  transform: rotate(-1deg);
+}
+
+.key-number strong {
+  color: var(--burgundy);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* ---------- body sections ---------- */
+
+.case-section {
+  padding-top: 48px;
+}
+
+.case-section h2 {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.case-section p + p,
+.case-section p + ol,
+.case-section p + ul,
+.case-section ol + p,
+.case-section ul + p {
+  margin-top: 14px;
+}
+
+.case-section ol,
+.case-section ul {
+  padding-left: 1.4em;
+}
+
+.case-section li + li {
+  margin-top: 12px;
+}
+
+.pull {
+  margin: 20px 0;
+  padding-left: 18px;
+  border-left: 4px solid var(--marigold);
+  font-family: var(--font-hand);
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--burgundy);
+}
+
+/* Visible placeholder for copy or facts that aren't written yet */
+.todo {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: 2px dashed var(--pencil);
+  border-radius: 10px;
+  color: var(--graphite);
+  font-size: 15px;
+}
+
+.visual-slots {
+  display: grid;
+  gap: 20px;
+}
+
+.visual-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: 16px;
+  border: 2px dashed var(--pencil);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--graphite);
+  text-align: center;
+}
+
+.visual-slot figcaption {
+  font-family: var(--font-hand);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.coming-soon {
+  margin-top: 40px;
+  font-family: var(--font-hand);
+  font-size: 32px;
+  color: var(--burgundy);
+}
+
+/* ---------- end-of-page navigation ---------- */
+
+.case-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+
+.case-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.case-footer {
+  padding: 24px 16px 40px;
+  color: var(--graphite);
+  font-size: 14px;
+  text-align: center;
+}
