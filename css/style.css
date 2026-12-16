@@ -5,61 +5,21 @@
 }
 
 body {
-  background-color: #0F0F1A;
-  /* background-image: url("https://www.transparenttextures.com/patterns/paper.png"); */
-  color: #2C1A0E;
-  font-family: 'Nunito', sans-serif;
-  line-height: 1.7;
-  animation: fadeIn 0.8s ease;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
 }
 
-p strong{
+p strong {
   font-weight: 600;
 }
 
-section {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2.5rem 2rem;
-  border-bottom: 2px solid #D4E4F0;
-}
-
-h2 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #7B8CDE;
-  margin-bottom: 1.5rem;
-  display: inline-block;
-  border-bottom: 3px solid #7B8CDE;
-  padding-bottom: 0.3rem;
-}
-
-p {
-  color: #FFFFFF;
-  margin-bottom: 1rem;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
-}
-
-.contact-link {
-  display: inline-block;
-  color: #F5F0E8;
-  font-weight: 600;
-  text-decoration: none;
-  font-size: 1rem;
-  transition: color 0.2s ease;
-}
-
-.contact-link:hover {
-  color: #7B8CDE;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

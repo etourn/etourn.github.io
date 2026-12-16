@@ -3,274 +3,251 @@
   <head>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/nav.css" />
-    <link rel="stylesheet" href="css/hero-art.css" />
-    <link rel="stylesheet" href="css/hero-copy.css" />
-    <link rel="stylesheet" href="css/hero-motion.css" />
-    <link rel="stylesheet" href="css/workstation.css" />
-    <link rel="stylesheet" href="css/work.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/stamps.css" />
+    <link rel="stylesheet" href="css/sections.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ET — CS & Economics</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.5' fill='%23F4B63F' stroke='%231E2A5E' stroke-width='3'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&family=Kantumruy+Pro:wght@500&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="assets/crochet/frame.webp" type="image/webp" />
   </head>
   <body>
 
-    <header class="site-top">
-      <nav class="topnav" aria-label="Primary">
-        <a class="brand" href="#hero">
-          <span class="brand-badge" aria-hidden="true">ET</span>
-          <span class="brand-name">engtieng</span>
+    <!-- Bends light behind the glass nav (Chromium); other browsers get a plain frosted blur -->
+    <svg class="sr-only" aria-hidden="true" focusable="false">
+      <filter id="glass-warp" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+        <feDisplacementMap in="SourceGraphic" in2="soft" scale="18" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <header class="glassbar">
+      <nav class="glassnav" aria-label="Primary">
+        <a class="glass-logo" href="#home">
+          <span class="glass-dot" aria-hidden="true"></span>
+          Engtieng
         </a>
-        <ul class="nav-links">
+        <ul class="glass-links">
+          <!-- The glass lens slides to whichever link is current; script.js moves it -->
+          <li class="glass-lens" aria-hidden="true"></li>
+          <li><a href="#home" aria-current="location">Home</a></li>
           <li><a href="#work">Work</a></li>
-          <li><a href="#about">About</a></li>
-          <!-- TODO: add a #play section, then this link will land on it -->
-          <li><a href="#play">Play</a></li>
+          <li><a href="#about">About me</a></li>
         </ul>
-        <div class="nav-actions">
-          <button type="button" class="pill pill--outline skim-toggle" aria-pressed="false" aria-controls="hero">Skim mode</button>
-          <!-- TODO: add the résumé PDF at this path (no résumé in the repo yet) -->
-          <a class="pill pill--ink" href="assets/Engtieng-Ourn-Resume.pdf" download>Résumé ↓</a>
-        </div>
       </nav>
-
-      <section id="hero" class="hero" aria-label="Introduction">
-        <div class="hero-full">
-          <div class="hero-art">
-            <div class="frame">
-              <svg class="frame-sketch" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
-                <defs>
-                  <pattern id="graph-paper" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M20 0H0V20" fill="none" stroke="#3E5566" stroke-width="0.6" />
-                  </pattern>
-                </defs>
-                <path class="frame-grid" fill="url(#graph-paper)" d="M10 14C130 12 260 8 384 4C388 160 392 330 398 492C270 492 140 494 12 496C9 330 11 160 10 14Z" />
-                <path class="draw frame-line" pathLength="1" d="M10 14C130 12 260 8 384 4C388 160 392 330 398 492C270 492 140 494 12 496C9 330 11 160 10 14Z" />
-              </svg>
-
-              <div class="portrait-clip">
-                <img class="portrait" src="assets/et-portrait.gif" width="480" height="480"
-                  alt="Hand-drawn animated portrait of Engtieng: shoulder-length dark hair, glasses, a warm smile and a burgundy jacket." />
-              </div>
-
-              <!-- <span class="tape" aria-hidden="true"></span> -->
-
-              <!-- <span class="sticker sticker--draws">draws things</span>
-              <span class="sticker sticker--ships">Problem solver</span>
-              <span class="sticker sticker--teaches">teaches kids to code</span> -->
-
-              <svg class="stamp stamp--budapest" viewBox="0 0 100 100" role="img" aria-label="Passport stamp: Budapest, 2026">
-                <circle cx="50" cy="50" r="47" class="stamp-dash" />
-                <circle cx="50" cy="50" r="41" class="stamp-inner" />
-                <text x="50" y="51" class="stamp-city">BUDAPEST</text>
-                <text x="50" y="65" class="stamp-meta">HU · 2026</text>
-              </svg>
-              <svg class="stamp stamp--phnompenh" viewBox="0 0 100 100" role="img" aria-label="Passport stamp: Phnom Penh, 2026">
-                <circle cx="50" cy="50" r="47" class="stamp-dash" />
-                <circle cx="50" cy="50" r="41" class="stamp-inner" />
-                <text x="50" y="51" class="stamp-city stamp-city--long">PHNOM PENH</text>
-                <text x="50" y="65" class="stamp-meta">KH · 2026</text>
-              </svg>
-              <svg class="stamp stamp--grinnell" viewBox="0 0 100 100" role="img" aria-label="Passport stamp: Grinnell, 2026">
-                <circle cx="50" cy="50" r="47" class="stamp-dash" />
-                <circle cx="50" cy="50" r="41" class="stamp-inner" />
-                <text x="50" y="51" class="stamp-city stamp-city--long">GRINNELL</text>
-                <text x="50" y="65" class="stamp-meta">IA · 2026</text>
-              </svg>
-            </div>
-          </div>
-
-          <div class="hero-copy">
-            <p class="hello">
-              <span class="hello-en">hi there, I'm</span>
-              <span class="hello-km" lang="km" aria-hidden="true">ជំរាបសួរ — I'm</span>
-            </p>
-            <h1 class="hero-name">Engtieng Ourn</h1>
-            <p class="hero-roles"><span class="roles-lead">open to</span> APM <span class="dot">·</span> UX <span class="dot">·</span> Frontend</p>
-            <p class="hero-status">CS + Economics student <span class="dot">•</span> Grinnell College</p>
-            <a class="btn-work" href="#work">See my work →</a>
-            <svg class="pencil-line" viewBox="0 0 600 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path class="draw" pathLength="1" d="M2 9C80 5 150 11 230 8S380 4 450 9 560 7 598 6" />
-            </svg>
-          </div>
-        </div>
-
-        <div class="hero-skim">
-          <h1 class="skim-name">Engtieng Ourn (ET)</h1>
-          <p>CS + Econ at Grinnell. I turn fuzzy user problems into products people actually use. Open to APM, UX &amp; frontend roles.</p>
-          <ul class="skim-links">
-            <li><a href="mailto:ournengt@grinnell.edu">ournengt@grinnell.edu</a></li>
-            <li><a href="https://www.linkedin.com/in/engtieng-ourn-0a654a230/">LinkedIn</a></li>
-            <li><a href="https://github.com/etourn">GitHub</a></li>
-            <li><a href="assets/Engtieng-Ourn-Resume.pdf" download>Résumé (PDF)</a></li>
-          </ul>
-        </div>
-      </section>
     </header>
 
     <main>
-    <section id="work" class="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="sr-only">Work</h2>
-      <div class="work-inner">
+    <section id="home" class="hero" aria-labelledby="hero-name">
+      <div class="frame">
+        <picture>
+          <source type="image/webp" srcset="assets/crochet/frame.webp" />
+          <img class="frame-art" src="assets/crochet/frame.png" width="1400" height="978" alt="" />
+        </picture>
+        <picture>
+          <source type="image/webp" srcset="assets/crochet/star.webp" />
+          <img class="frame-star" src="assets/crochet/star.png" width="400" height="400" alt="" />
+        </picture>
 
-        <!-- Mini "about me" — sticky beside the cards on desktop; also where the nav's About link lands -->
-        <aside class="work-panel" aria-label="About me">
-          <div id="about" class="panel-intro">
-            <picture class="panel-portrait">
-              <source type="image/webp" srcset="assets/et-portrait.webp" />
-              <img src="assets/et-portrait.png" width="104" height="104" alt="Illustrated portrait of Engtieng with glasses, dark hair and a burgundy jacket." />
-            </picture>
-            <div class="panel-heading">
-              <h2 class="panel-name">Engtieng<br />Ourn</h2>
-              <!-- TODO: I may rewrite this quote -->
-              <p class="panel-quote">“I build things people actually use.”</p>
-            </div>
+        <!-- Tuk-tuk mini-game: jump the chickens. Space / ↑ / tap to jump -->
+        <div class="game" data-state="ready">
+          <canvas class="game-canvas" role="img" aria-label="Tuk-tuk mini-game: a tuk-tuk drives down a road and jumps over chickens."></canvas>
+          <p class="game-score" aria-hidden="true"><span class="game-now">0</span> <span class="game-best"></span></p>
+          <div class="game-screen">
+            <p class="game-title">TUKTUK<span>mini-game</span></p>
+            <button type="button" class="game-start">START</button>
+            <p class="game-hint">space · ↑ · tap to jump</p>
           </div>
-
-          <ul class="panel-roles">
-            <li><span class="role-org">@ Grinnell College</span> <span class="role-title">CS + Economics</span></li>
-            <li><span class="role-org">@ Girls Who Code</span> <span class="role-title">Lead Instructor</span></li>
-            <li class="is-past"><span class="role-org">prev @ Tech for Kids Academy</span> <span class="role-title">AI &amp; Innovation Fellow</span></li>
-            <li class="is-past"><span class="role-org">prev @ Develop for Good</span> <span class="role-title">Designer</span></li>
-          </ul>
-
-          <div class="random-stuff">
-            <h3 class="random-title">random stuff</h3>
-            <p>Connect Four in C, network science research, Procreate doodles</p>
-            <!-- TODO: add a #play section (nav links to it too); until then this has nowhere to land -->
-            <a class="random-link" href="#play">view more →</a>
-          </div>
-        </aside>
-
-        <div class="work-cards">
-          <a class="case-card case-card--split" href="work/tech-for-kids.html" style="--tilt: -1.5deg">
-            <!-- TODO: replace with real images: graph-paper sketch (left half), shipped screen (right half) -->
-            <div class="case-art" aria-hidden="true">
-              <span class="art-sketch">[sketch]</span>
-              <span class="art-shipped">[shipped screen]</span>
-            </div>
-            <div class="case-label">
-              <h3 class="case-title">Growing an edtech platform in Phnom Penh</h3>
-              <p class="case-outcome"><strong>1,300+</strong> members in 3 months</p>
-              <ul class="case-tags">
-                <li class="tag-pill tag-pill--marigold">Product</li>
-                <li class="tag-pill tag-pill--sky">Growth</li>
-              </ul>
-            </div>
-          </a>
-
-          <a class="case-card case-card--split" href="work/develop-for-good.html" style="--tilt: 1deg">
-            <!-- TODO: replace with real images: graph-paper sketch (left half), shipped screen (right half) -->
-            <div class="case-art" aria-hidden="true">
-              <span class="art-sketch">[sketch]</span>
-              <span class="art-shipped">[shipped screen]</span>
-            </div>
-            <div class="case-label">
-              <h3 class="case-title">Making a nonprofit site readable for everyone</h3>
-              <p class="case-outcome"><strong>75→95%</strong> accessibility score</p>
-              <ul class="case-tags">
-                <li class="tag-pill tag-pill--marigold">UX</li>
-                <li class="tag-pill tag-pill--sky">Accessibility</li>
-              </ul>
-            </div>
-          </a>
-
-          <!-- Not one big link: the desk hotspots need their own clicks, so the label holds the link -->
-          <article class="case-card case-card--featured" style="--tilt: -1deg">
-            <figure class="workstation">
-              <div class="desk">
-                <picture class="desk-base">
-                  <source type="image/webp" srcset="assets/desk/desk-base-1000.webp 1000w, assets/desk/desk-base-2000.webp 2000w" sizes="(min-width: 1024px) 860px, calc(100vw - 32px)" />
-                  <img src="assets/desk/desk-base.png" width="2000" height="1533" loading="lazy" decoding="async"
-                    alt="Illustrated desk with my laptop showing this site, a phone running PharmaSnap, a notebook, headphones and a cup of matcha." />
-                </picture>
-
-                <!-- Each hotspot is followed by its object layer (same canvas as the base), which lifts on hover/focus -->
-                <a class="hotspot hotspot--phone" href="work/pharmasnap.html" aria-label="Open the PharmaSnap case study">
-                  <span class="hotspot-label" aria-hidden="true">PharmaSnap →</span>
-                </a>
-                <picture class="desk-layer desk-layer--phone">
-                  <source type="image/webp" srcset="assets/desk/desk-phone-1000.webp 1000w, assets/desk/desk-phone-2000.webp 2000w" sizes="(min-width: 1024px) 860px, calc(100vw - 32px)" />
-                  <img src="assets/desk/desk-phone.png" width="2000" height="1533" loading="lazy" decoding="async" alt="" />
-                </picture>
-
-                <button type="button" class="hotspot hotspot--notebook" aria-label="See my sketches and process" aria-haspopup="dialog">
-                  <span class="hotspot-label" aria-hidden="true">my sketches</span>
-                </button>
-                <picture class="desk-layer desk-layer--notebook">
-                  <source type="image/webp" srcset="assets/desk/desk-notebook-1000.webp 1000w, assets/desk/desk-notebook-2000.webp 2000w" sizes="(min-width: 1024px) 860px, calc(100vw - 32px)" />
-                  <img src="assets/desk/desk-notebook.png" width="2000" height="1533" loading="lazy" decoding="async" alt="" />
-                </picture>
-
-                <button type="button" class="hotspot hotspot--matcha" aria-label="What I'm drinking right now" aria-expanded="false" aria-controls="matcha-card">
-                  <span class="hotspot-label" aria-hidden="true">☕?</span>
-                </button>
-                <picture class="desk-layer desk-layer--matcha">
-                  <source type="image/webp" srcset="assets/desk/desk-matcha-1000.webp 1000w, assets/desk/desk-matcha-2000.webp 2000w" sizes="(min-width: 1024px) 860px, calc(100vw - 32px)" />
-                  <img src="assets/desk/desk-matcha.png" width="2000" height="1533" loading="lazy" decoding="async" alt="" />
-                </picture>
-                <!-- TODO: keep your matcha order current -->
-                <div id="matcha-card" class="matcha-card" hidden>currently drinking: Ice matcha latte (less sweet)</div>
-
-                <!-- Easter egg: the laptop screen goes back to the top (no label on purpose) -->
-                <button type="button" class="hotspot hotspot--egg" aria-label="Back to top"></button>
-              </div>
-              <figcaption class="desk-hint">psst, things on my desk are clickable</figcaption>
-            </figure>
-
-            <div class="case-label case-label--featured">
-              <span class="featured-pill">Featured</span>
-              <h3 class="case-title">PharmaSnap: inventory for a one-person pharmacy rush</h3>
-              <p class="case-line">Built for my sister's pharmacy · piloting now</p>
-              <ul class="case-tags">
-                <li class="tag-pill tag-pill--marigold">Product</li>
-                <li class="tag-pill tag-pill--sky">AI</li>
-                <li class="tag-pill tag-pill--outline">React · Firebase</li>
-              </ul>
-              <a class="case-link" href="work/pharmasnap.html">Read case study →</a>
-            </div>
-          </article>
+          <p class="sr-only" aria-live="polite" data-game-status></p>
         </div>
       </div>
 
-      <dialog id="sketch-dialog" class="sketch-dialog" aria-labelledby="sketch-title">
-        <div class="sketch-sheet">
-          <div class="sketch-head">
-            <h3 id="sketch-title" class="sketch-title">sketches &amp; process</h3>
-            <button type="button" class="sketch-close" aria-label="Close sketches">✕</button>
-          </div>
-          <!-- TODO: swap these placeholders for real process sketches in assets/desk/sketches/, with real alt text -->
-          <div class="sketch-track" role="region" aria-label="Sketches" tabindex="0">
-            <img class="sketch-slide" src="assets/desk/sketches/sketch-1.webp" width="1200" height="900" loading="lazy" alt="Placeholder sketch 1" />
-            <img class="sketch-slide" src="assets/desk/sketches/sketch-2.webp" width="1200" height="900" loading="lazy" alt="Placeholder sketch 2" />
-            <img class="sketch-slide" src="assets/desk/sketches/sketch-3.webp" width="1200" height="900" loading="lazy" alt="Placeholder sketch 3" />
-            <img class="sketch-slide" src="assets/desk/sketches/sketch-4.webp" width="1200" height="900" loading="lazy" alt="Placeholder sketch 4" />
-          </div>
-          <div class="sketch-nav">
-            <button type="button" class="sketch-arrow" data-step="-1" aria-label="Previous sketch">←</button>
-            <p class="sketch-count" aria-live="polite">1 / 4</p>
-            <button type="button" class="sketch-arrow" data-step="1" aria-label="Next sketch">→</button>
-          </div>
-        </div>
-      </dialog>
+      <div class="hero-copy">
+        <h1 id="hero-name" class="hero-name">Engtieng Ourn</h1>
+        <!-- TODO: I may rewrite this sentence -->
+        <p class="hero-pitch">I turn fuzzy problems into products people <span class="hand-word">actually</span> use.</p>
+        <p class="hero-status">CS + Econ @ Grinnell · open to APM, UX &amp; frontend roles</p>
+      </div>
     </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p>I'm open to frontend engineering roles starting fall 2026. Best way to reach me is email.</p>
+    <section id="work" class="work" aria-labelledby="work-title">
+      <h2 id="work-title" class="block-title">What I have been working on…</h2>
 
-  <div class="contact-links">
-    <a href="mailto:ournengt@grinnell.edu" class="contact-link">📧 ournengt@grinnell.edu</a>
-    <a href="https://www.linkedin.com/in/engtieng-ourn-0a654a230/" class="contact-link">💼 LinkedIn</a>
-    <a href="https://github.com/etourn" class="contact-link">🐙 GitHub</a>
-  </div>
-</section>
+      <!-- Stacked cards: each one sticks, and the ones underneath shrink back as the next slides over -->
+      <ol class="stack">
+        <li class="stack-item">
+          <article class="yarn-card">
+            <div class="yarn-media">
+              <!-- TODO: replace with a real screenshot of the Tech for Kids platform -->
+              <span class="media-todo">[shipped screen]</span>
+            </div>
+            <div class="yarn-body">
+              <p class="yarn-kicker">Tech for Kids Academy · Product &amp; Growth</p>
+              <h3 class="yarn-title">Growing an edtech platform in Phnom Penh</h3>
+              <p class="yarn-text"><strong>1,300+</strong> members in 3 months.</p>
+              <a class="flower-btn" href="work/tech-for-kids.html" aria-label="Read the Tech for Kids case study"></a>
+            </div>
+          </article>
+        </li>
+        <li class="stack-item">
+          <article class="yarn-card">
+            <div class="yarn-media">
+              <!-- TODO: replace with a real screenshot of the Develop for Good site -->
+              <span class="media-todo">[shipped screen]</span>
+            </div>
+            <div class="yarn-body">
+              <p class="yarn-kicker">Develop for Good · UX &amp; Accessibility</p>
+              <h3 class="yarn-title">Making a nonprofit site readable for everyone</h3>
+              <p class="yarn-text">Accessibility score from <strong>75% to 95%</strong>.</p>
+              <a class="flower-btn" href="work/develop-for-good.html" aria-label="Read the Develop for Good case study"></a>
+            </div>
+          </article>
+        </li>
+        <li class="stack-item">
+          <article class="yarn-card">
+            <div class="yarn-media">
+              <picture>
+                <source type="image/webp" srcset="assets/desk/desk-base-1000.webp" />
+                <img src="assets/desk/desk-base.png" width="2000" height="1533" loading="lazy" decoding="async"
+                  alt="Illustrated desk with a phone running PharmaSnap, a laptop, a notebook and a cup of matcha." />
+              </picture>
+            </div>
+            <div class="yarn-body">
+              <p class="yarn-kicker">Featured · AI · React &amp; Firebase</p>
+              <h3 class="yarn-title">PharmaSnap: inventory for a one-person pharmacy rush</h3>
+              <p class="yarn-text">Built for my sister's pharmacy. Piloting now.</p>
+              <a class="flower-btn" href="work/pharmasnap.html" aria-label="Read the PharmaSnap case study"></a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="block-title">About me</h2>
+
+      <article class="yarn-card yarn-card--about">
+        <div class="yarn-media yarn-media--portrait">
+          <picture>
+            <source type="image/webp" srcset="assets/et-portrait-hero.webp" />
+            <img src="assets/et-portrait-hero.png" width="260" height="392" loading="lazy"
+              alt="Illustrated portrait of Engtieng: shoulder-length dark hair, glasses, a warm smile and a burgundy jacket." />
+          </picture>
+        </div>
+        <div class="yarn-body">
+          <p class="yarn-kicker">“I build things people actually use.”</p>
+          <!-- TODO: write the short story paragraph -->
+          <p class="todo"><strong>TODO — my story:</strong> a short paragraph on who I am and why I build things.</p>
+          <!-- TODO: check this wording (from the old Experience section: led workshops, mentored first-time coders) -->
+          <p class="yarn-text">At <strong>Girls Who Code</strong> I'm a Lead Instructor: I lead workshops and mentor students who are learning to code for the first time.</p>
+          <ul class="about-roles">
+            <li><span>@ Grinnell College</span> CS + Economics</li>
+            <li><span>@ Girls Who Code</span> Lead Instructor</li>
+            <li class="is-past"><span>prev @ Tech for Kids Academy</span> AI &amp; Innovation Fellow</li>
+            <li class="is-past"><span>prev @ Develop for Good</span> Designer</li>
+          </ul>
+          <a class="flower-btn" href="#contact" aria-label="Get in touch"></a>
+        </div>
+      </article>
+
+      <div class="section-inner about-trail">
+        <h3 class="trail-title">where I've been</h3>
+        <ol class="stamp-trail">
+          <li class="trail-stop">
+            <svg class="stamp stamp--trail" viewBox="0 0 100 100" aria-hidden="true" focusable="false" style="--r: -8deg; color: var(--ink)">
+              <circle cx="50" cy="50" r="47" class="stamp-dash" />
+              <circle cx="50" cy="50" r="41" class="stamp-inner" />
+              <text x="50" y="51" class="stamp-city stamp-city--long">GRINNELL</text>
+              <text x="50" y="65" class="stamp-meta">IA · 2026</text>
+            </svg>
+            <p class="trail-place">Grinnell, Iowa</p>
+            <p class="trail-what">CS + Economics, Grinnell College</p>
+          </li>
+          <li class="trail-stop">
+            <svg class="stamp stamp--trail" viewBox="0 0 100 100" aria-hidden="true" focusable="false" style="--r: 6deg; color: var(--burgundy)">
+              <circle cx="50" cy="50" r="47" class="stamp-dash" />
+              <circle cx="50" cy="50" r="41" class="stamp-inner" />
+              <text x="50" y="51" class="stamp-city">BUDAPEST</text>
+              <text x="50" y="65" class="stamp-meta">HU · 2026</text>
+            </svg>
+            <p class="trail-place">Budapest, Hungary</p>
+            <!-- TODO: what took me to Budapest -->
+            <p class="trail-what">TODO: what I did here</p>
+          </li>
+          <li class="trail-stop">
+            <svg class="stamp stamp--trail" viewBox="0 0 100 100" aria-hidden="true" focusable="false" style="--r: -4deg; color: var(--ink)">
+              <circle cx="50" cy="50" r="47" class="stamp-dash" />
+              <circle cx="50" cy="50" r="41" class="stamp-inner" />
+              <text x="50" y="51" class="stamp-city stamp-city--long">PHNOM PENH</text>
+              <text x="50" y="65" class="stamp-meta">KH · 2026</text>
+            </svg>
+            <p class="trail-place">Phnom Penh, Cambodia</p>
+            <p class="trail-what">AI &amp; Innovation Fellow, Tech for Kids Academy</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="play" class="stop-section play" aria-labelledby="play-title">
+      <div class="section-inner">
+        <p class="section-kicker">stop 4</p>
+        <h2 id="play-title" class="section-title">Play</h2>
+        <p class="section-lede">Procreate illustrations and small fun experiments.</p>
+
+        <!-- TODO: replace the placeholder tiles with Procreate illustrations (each an <img> with alt text) -->
+        <ul class="play-grid" aria-label="Illustrations (coming soon)">
+          <li class="play-tile">[illustration]</li>
+          <li class="play-tile">[illustration]</li>
+          <li class="play-tile">[illustration]</li>
+          <li class="play-tile">[illustration]</li>
+          <li class="play-tile">[illustration]</li>
+          <li class="play-tile">[illustration]</li>
+        </ul>
+
+        <h3 class="play-subtitle">small experiments</h3>
+        <div class="experiments">
+          <article class="experiment">
+            <img class="experiment-shot" src="assets/screen.png" width="2880" height="1074" loading="lazy" decoding="async"
+              alt="Two terminal windows running Networked Connect Four side by side, each showing the same board on Player 1's turn next to the game rules." />
+            <h4 class="experiment-title">Networked Connect Four</h4>
+            <p class="experiment-tech">C · TCP sockets</p>
+            <p>A two-player Connect Four game over the network. I designed the TCP server/client architecture from scratch to handle connections, turn sync and game state.</p>
+            <p class="experiment-links">
+              <a href="https://github.com/etourn/Networked-Connect4">GitHub →</a>
+              <a href="https://youtu.be/qdb0qa-k6gI">Demo video →</a>
+            </p>
+          </article>
+          <article class="experiment">
+            <p class="experiment-number"><strong>35%</strong> faster</p>
+            <h4 class="experiment-title">Network Science Lab research</h4>
+            <p class="experiment-tech">Python · parallel computing · Grinnell College</p>
+            <p>Built a parallel Python algorithm that improved runtime by 35%.</p>
+          </article>
+        </div>
+
+        <!-- Last stop: the end of Play, so the tuk-tuk stays parked at the Play sign -->
+        <section id="contact" class="last-stop" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="last-stop-title">Last stop! Let's talk</h2>
+          <!-- TODO: write one warm closing line -->
+          <p class="todo"><strong>TODO — closing line</strong></p>
+          <ul class="last-stop-links">
+            <li><a class="pill pill--ink" href="mailto:ournengt@grinnell.edu">ournengt@grinnell.edu</a></li>
+            <li><a class="pill pill--outline" href="https://www.linkedin.com/in/engtieng-ourn-0a654a230/">LinkedIn</a></li>
+            <li><a class="pill pill--outline" href="https://github.com/etourn">GitHub</a></li>
+            <!-- TODO: add the résumé PDF at this path -->
+            <li><a class="pill pill--outline" href="assets/Engtieng-Ourn-Resume.pdf" download>Résumé ↓</a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
       <p>© 2026 Engtieng Ourn</p>
     </footer>
     <script src="script.js"></script>

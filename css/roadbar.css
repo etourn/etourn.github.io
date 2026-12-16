@@ -1,0 +1,296 @@
+/* ==========================================================
+   Nav — "the tuk-tuk ride". My face, then a pencil road with four
+   pinned stops, then Skim mode + Résumé. script.js draws the road
+   and drives the tuk-tuk along it as the page scrolls.
+   ========================================================== */
+
+:root {
+  --bar-h: 80px;
+  --road-y: 52px;                                /* the road line, from the top of the bar */
+  --tuk-h: 52px;
+  --tuk-w: calc(var(--tuk-h) * 1373 / 961);      /* body.webp's aspect ratio */
+  /* The tuk-tuk parks with its front wheel just left of a pin:
+     its left edge sits this far before the pin (front wheel ends at 94.4% of its width) */
+  --park: calc(var(--tuk-w) * 0.944 + 10px);
+  --lead: calc(var(--park) + 4px);               /* road before the first pin */
+  --tail: 28px;                                  /* road after the last pin */
+}
+
+.roadbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1.5px solid rgb(62 85 102 / 0.25);
+}
+
+/* Sections land just below the bar */
+#home,
+#work,
+#about,
+#play,
+#contact {
+  scroll-margin-top: var(--bar-h);
+}
+
+.road {
+  position: relative;
+  max-width: 1440px;
+  height: var(--bar-h);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 48px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "logo road skim resume";
+  align-items: center;
+  column-gap: 16px;
+}
+
+.road-logo {
+  grid-area: logo;
+  display: block;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sky);
+}
+
+.road-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* On wider screens the menu's children sit straight in the bar's grid */
+.road-menu {
+  display: contents;
+}
+
+.road-menu .skim-toggle { grid-area: skim; }
+.road-resume { grid-area: resume; }
+
+.road .pill {
+  min-height: 40px;
+  font-size: 15px;
+}
+
+/* The road and the stops share one box, so 0–100% means the same place on both */
+.road-track,
+.road-stops {
+  grid-area: road;
+  align-self: stretch;
+  position: relative;
+  margin: 0 var(--tail) 0 var(--lead);
+}
+
+.road-line {
+  position: absolute;
+  top: calc(var(--road-y) - 6px);
+  left: calc(-1 * var(--lead));
+  width: calc(100% + var(--lead) + var(--tail));
+  height: 12px;
+  overflow: visible;
+}
+
+.road-line path {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- stops: a pin on the road, a label under it ---------- */
+
+.road-stops {
+  list-style: none;
+}
+
+/* 44px tall link box: pin centred on the road, label below */
+.stop {
+  position: absolute;
+  top: calc(var(--road-y) - 16px);
+  left: var(--at);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 44px;
+  height: 44px;
+  padding-top: 10px;
+  color: var(--graphite);
+  font-size: 15px;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.stop-pin {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.stop:hover .stop-label {
+  text-decoration: underline wavy var(--burgundy) 1.5px;
+  text-underline-offset: 4px;
+}
+
+.stop[aria-current="location"] {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.stop[aria-current="location"] .stop-pin {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+}
+
+/* ---------- the tuk-tuk ---------- */
+
+/* Wheels on the road line; it sits above the line and the labels below it, so they never overlap */
+.tuktuk {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: calc(var(--road-y) - var(--tuk-h) * 0.94);
+  width: var(--tuk-w);
+  margin-left: calc(-1 * var(--park));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.tuktuk-art {
+  position: relative;
+  aspect-ratio: 1373 / 961;
+}
+
+.tt-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Wheel boxes as % of the body image; script.js rolls them by the distance driven (--spin) */
+.tt-wheel {
+  position: absolute;
+  width: 17.77%;
+  height: auto;
+  rotate: var(--spin, 0deg);
+}
+
+.tt-wheel--rear  { left: 12.53%; top: 68.68%; }
+.tt-wheel--front { left: 76.62%; top: 67.85%; }
+
+.tuktuk.is-reversing .tuktuk-art {
+  scale: -1 1;
+}
+
+/* One small bounce on arriving at a stop */
+.tuktuk.is-arriving .tuktuk-art {
+  animation: tuk-bounce 300ms var(--spring);
+}
+
+@keyframes tuk-bounce {
+  40% { translate: 0 -4px; }
+}
+
+/* ---------- phone menu toggle (hidden on wider screens) ---------- */
+
+.road-toggle {
+  display: none;
+}
+
+/* ---------- < 700px: logo, current stop, short road, Résumé; the rest in a menu ---------- */
+
+@media (max-width: 699px) {
+  :root {
+    --bar-h: 64px;
+    --road-y: 46px;
+    --tuk-h: 34px;
+    --park: 0px;
+    --lead: 0px;
+    --tail: var(--tuk-w);
+  }
+
+  .road {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "logo toggle road resume";
+    column-gap: 8px;
+    padding: 0 16px;
+  }
+
+  .road-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .road-toggle {
+    grid-area: toggle;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1.5px solid var(--burgundy);
+    border-radius: 5px 3px 6px 4px;
+    background: #fff;
+    color: var(--burgundy);
+    font: 600 14px var(--font-body);
+    cursor: pointer;
+  }
+
+  .road-menu {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 16px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 220px;
+    padding: 8px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .road-menu.is-open {
+    display: flex;
+  }
+
+  .road-stops {
+    margin: 0;
+  }
+
+  .stop {
+    position: static;
+    translate: none;
+    flex-direction: row;
+    gap: 10px;
+    height: auto;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 16px;
+  }
+
+  .road .pill {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion: script.js snaps the tuk-tuk to the current stop; nothing animates */
+@media (prefers-reduced-motion: reduce) {
+  .tuktuk.is-arriving .tuktuk-art {
+    animation: none;
+  }
+}

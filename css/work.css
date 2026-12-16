@@ -4,40 +4,6 @@
    (see workstation.css).
    ========================================================== */
 
-/* Reset the legacy section/h2/p styles from style.css */
-.work {
-  max-width: none;
-  padding: 0;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  line-height: 1.5;
-}
-
-.work p {
-  margin: 0;
-  color: inherit;
-}
-
-.work h2,
-.work h3 {
-  display: block;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: inherit;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .work-inner {
   max-width: 1320px;
   margin: 0 auto;
@@ -52,8 +18,8 @@
 
 .work-panel {
   position: sticky;
-  top: 24px;
-  min-height: calc(100vh - 48px);
+  top: calc(var(--bar-h) + 24px);
+  min-height: calc(100vh - var(--bar-h) - 48px);
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -205,12 +171,35 @@ a.case-card:focus-visible {
   font-size: 26px;
 }
 
-.art-shipped {
+.art-shipped,
+.art-full {
   background: var(--sky);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Full shipped screen that crossfades over the split on hover/focus,
+   or once when a touch visitor scrolls the card into view (.is-revealed, script.js) */
+.art-full {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 20%;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+a.case-card:is(:focus-visible, .is-revealed) .art-full {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  a.case-card:hover .art-full {
+    opacity: 1;
+  }
 }
 
 /* ---------- paper label ---------- */
@@ -451,6 +440,11 @@ a.case-card:focus-visible .case-label,
   .case-card,
   .case-label {
     transition: none;
+  }
+
+  /* Stay on the split: no crossfade */
+  .art-full {
+    display: none;
   }
 
   /* Doubled classes outrank the :hover / :has() lift rules above */

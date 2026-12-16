@@ -1,0 +1,36 @@
+/* Passport stamps — shared by the hero frame and the About trail.
+   Colour comes from currentColor; placement lives with each use. */
+
+.stamp-dash {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 3;
+}
+
+.stamp-inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.stamp-city {
+  fill: currentColor;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.stamp-city--long {
+  font-size: 10px;
+}
+
+.stamp-meta {
+  fill: currentColor;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-anchor: middle;
+}

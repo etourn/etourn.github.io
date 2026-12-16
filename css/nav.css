@@ -63,25 +63,15 @@
   text-decoration: none;
 }
 
-.brand-badge {
-  display: grid;
-  place-items: center;
+/* My face as the logo (also .road-logo on the home page) */
+.brand-face {
+  display: block;
   width: 48px;
   height: 48px;
+  border: 2.5px solid var(--ink);
   border-radius: 50%;
-  background: var(--marigold);
-  border: 2px solid var(--ink);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-}
-
-.brand-name {
-  font-family: var(--font-hand);
-  font-weight: 500;
-  font-size: 26px;
-  line-height: 1;
+  background: var(--sky);
+  object-fit: cover;
 }
 
 .nav-links {
