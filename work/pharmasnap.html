@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PharmaSnap — ET</title>
+    <meta name="description" content="PharmaSnap: inventory for a one-person pharmacy rush. Case study by Engtieng Ourn." />
+    <link rel="stylesheet" href="../css/nav.css" />
+    <link rel="stylesheet" href="../css/case-study.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.5' fill='%23F4B63F' stroke='%231E2A5E' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-top">
+      <nav class="topnav" aria-label="Primary">
+        <a class="brand" href="../index.html" aria-label="Engtieng Ourn, home">
+          <img class="brand-face" src="../assets/et-portrait.webp" width="48" height="48" alt="" />
+        </a>
+        <ul class="nav-links">
+          <li><a href="../index.html#home">Home</a></li>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#play">Play</a></li>
+        </ul>
+        <div class="nav-actions">
+          <!-- TODO: add the résumé PDF at this path (no résumé in the repo yet) -->
+          <a class="pill pill--ink" href="../assets/Engtieng-Ourn-Resume.pdf" download>Résumé ↓</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="case">
+      <header class="case-hero">
+        <a class="back-link" href="../index.html#work">← Back to work</a>
+        <h1>PharmaSnap: inventory for a one-person pharmacy rush</h1>
+        <dl class="case-facts">
+          <div><dt>Role</dt><dd>Solo PM, designer and builder</dd></div>
+          <div><dt>When</dt><dd>Summer 2026</dd></div>
+          <div><dt>Stack</dt><dd>React, Firebase, Gemini, Vercel</dd></div>
+          <div><dt>Status</dt><dd>Built and working; now piloting with its first user</dd></div>
+        </dl>
+        <p class="key-number"><strong>48</strong> medicines tracked</p>
+      </header>
+
+      <section class="case-section" aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <p>My sister runs a small pharmacy in Phnom Penh with one employee. Stock lived in memory and handwritten notes. Spending the summer there, I heard “we ran out of ___” at least once a day. Restocking takes two days, so every miss meant a customer leaving without their medicine.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="learned-from-her">
+        <h2 id="learned-from-her">What I learned from her</h2>
+        <p><strong>Round 1: understand the pain.</strong> I watched the shop and talked with her. The stockouts weren't a counting problem but a visibility problem: nobody knew an item was low until it was gone.</p>
+        <p><strong>Round 2: the MVP.</strong> She could add medicines to the app. But during peak hours, with only one employee, there was no time to fill in a sale form, so sales weren't recorded. Without sales, the stock numbers drift and the alerts can't be trusted.</p>
+        <p><strong>Round 3: her request.</strong> She asked to see which medicines actually make money, something she had never tracked. I added profit analytics.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="decisions">
+        <h2 id="decisions">Key decisions</h2>
+        <ol>
+          <!-- TODO (confirm): the trade-off framing in this first decision -->
+          <li><strong>One-tap sell instead of a form.</strong> The bottleneck was time at the counter, not missing features. One tap per sale makes recording possible during a rush. I traded detail per sale for speed, because a simple record that exists beats a detailed one that never gets entered.</li>
+          <li><strong>AI scanning with confidence flags.</strong> Gemini reads names, packaging and barcodes to speed up adding stock. Low-confidence reads are flagged for a quick human check, because with medicine a silent wrong item is a safety issue, not just a bookkeeping error.</li>
+          <li><strong>Alerts from sales velocity.</strong> Reorder and expiry-risk alerts are based on how fast each item sells, so she hears about a low item before a customer asks for it.</li>
+        </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="where-it-stands">
+        <h2 id="where-it-stands">Where it stands</h2>
+        <p>PharmaSnap works and tracks 48 medicines, but my sister isn't using it every day yet. Opening a link each morning is a habit she hasn't built.</p>
+        <p class="pull">The product works; the habit doesn't yet.</p>
+        <p>So the next milestone isn't a feature but adoption: a one-week pilot.</p>
+        <!-- TODO: link the pilot plan once it's published -->
+        <p class="todo"><strong>TODO — pilot results:</strong> days used out of 7, sales logged vs actual, stockouts during the week, her quote.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="what-i-learned">
+        <h2 id="what-i-learned">What I learned</h2>
+        <ul>
+          <li>Adoption is part of the product. A tool that solves the right problem can still fail if it doesn't fit the moment it's needed: the counter, at peak hour.</li>
+          <li>The best feature came from removing steps, not adding them.</li>
+          <!-- TODO (only if true): moved the Gemini API key server-side after realizing it was exposed in the client. -->
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="visuals">
+        <h2 id="visuals">Visuals</h2>
+        <!-- TODO: replace each slot with the real image and alt text -->
+        <div class="visual-slots">
+          <figure class="visual-slot"><figcaption>Sketch → shipped: phone sketch next to the real inventory screen</figcaption></figure>
+          <figure class="visual-slot"><figcaption>Screenshots: scanner (with a confidence flag), low-stock alert, profit view</figcaption></figure>
+          <figure class="visual-slot"><figcaption>Before / after: handwritten notes → app</figcaption></figure>
+        </div>
+      </section>
+
+      <nav class="case-next" aria-label="Case studies">
+        <a href="../index.html#work">← Back to work</a>
+        <a href="tech-for-kids.html">Next case study →</a>
+      </nav>
+    </main>
+
+    <footer class="case-footer">
+      <p>© 2026 Engtieng Ourn</p>
+    </footer>
+  </body>
+</html>

@@ -1,55 +1,22 @@
 /* Nav + hero, part 4 of 4 — load last so these override earlier rules */
 
-/* ---------- Load-in: draw the pencil, then pop the stickers (once) ---------- */
+/* ---------- Load-in: the doodles pop in once, staggered ---------- */
 
-.site-top .draw {
-  stroke-dasharray: 1;
-  animation: draw 0.55s ease-out both;
+/* `backwards` (not `both`) so the hover rotate/scale still applies after the pop */
+.doodle {
+  animation: pop-in 0.3s var(--spring) backwards;
 }
 
-.frame-overshoot .draw {
-  animation-duration: 0.3s;
-  animation-delay: 0.35s;
-}
-
-.pencil-line .draw {
-  animation-duration: 0.5s;
-  animation-delay: 0.2s;
-}
-
-.frame-grid {
-  animation: fade-in 0.4s ease-out 0.1s both;
-}
-
-.tape {
-  animation: fade-in 0.25s ease-out 0.45s both;
-}
-
-.sticker,
-.stamp {
-  animation: pop-in 0.28s var(--spring) both;
-}
-
-.sticker--draws { animation-delay: 0.55s; }
-.stamp--budapest { animation-delay: 0.6s; }
-.sticker--ships { animation-delay: 0.62s; }
-.sticker--teaches { animation-delay: 0.69s; }
-.stamp--phnompenh { animation-delay: 0.7s; }
+.doodle--sparkle { animation-delay: 0.2s; }
+.doodle--lotus { animation-delay: 0.3s; }
+.doodle--squiggle { animation-delay: 0.4s; }
 
 /* After the first skim-mode toggle, don't replay the intro when the hero reappears */
 .hero.is-settled * {
   animation: none !important;
 }
 
-@keyframes draw {
-  from { stroke-dashoffset: 1; opacity: 0; }
-  10% { opacity: 1; }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-}
-
+/* Also used by the About stamp trail (sections.css) */
 @keyframes pop-in {
   from { opacity: 0; scale: 0.6; }
   70% { opacity: 1; scale: 1.06; }
@@ -64,30 +31,70 @@
     transition: none !important;
   }
 
-  .sticker:hover,
-  .portrait:hover,
+  .doodle:hover {
+    rotate: var(--r);
+    scale: none;
+  }
+
   .btn-work:hover {
-    rotate: var(--r, 0deg);
     translate: none;
   }
 }
 
-/* ---------- Tablet & phone: one column, portrait first ---------- */
+/* ---------- Under 900px: one column — art, then text, then the note ---------- */
 
-@media (max-width: 1099px) {
+@media (max-width: 899px) {
   .hero-full {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    grid-template-areas:
+      "art"
+      "copy"
+      "note";
+    min-height: 0;
   }
 
   .hero-art {
-    padding: 32px 0 48px;
+    align-self: auto;
+    height: calc(min(260px, 56vw) * 1.508 + 40px);
   }
 
-  .frame {
-    width: min(calc(100% - 48px), 440px);
+  .art-patch {
+    bottom: 24px;
+    width: min(340px, 76vw);
+  }
+
+  .art-tape {
+    top: -11px;
+    width: 104px;
+    height: 24px;
+    margin-left: -52px;
+  }
+
+  .hero-figure {
+    width: min(260px, 56vw);
+  }
+
+  .doodle--squiggle {
+    left: 0;
+    width: 64px;
+  }
+
+  .hero-copy {
+    padding: 28px 0 8px;
+  }
+
+  .hero-copy .hero-pitch {
+    font-size: 24px;
+  }
+
+  .currently {
+    grid-area: note;
+    justify-self: start;
+    margin: 28px 0 56px 6px;
   }
 }
+
+/* ---------- Case-study pages: the simple link nav ---------- */
 
 @media (max-width: 720px) {
   .topnav {
@@ -111,28 +118,7 @@
     padding: 0 14px;
   }
 
-  #hero {
-    padding: 8px 16px 56px;
-  }
-
-  .sticker--draws { left: -8%; }
-  .sticker--ships { right: -12%; }
-  .sticker--teaches { left: -6%; }
-  .stamp--budapest { right: -9%; }
-  .stamp--phnompenh { right: -8%; }
-
   .hello-en {
-    font-size: 28px;
-  }
-}
-
-@media (max-width: 380px) {
-  .brand-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    font-size: 30px;
   }
 }
