@@ -55,10 +55,19 @@ glassbar.querySelector(".glass-logo").addEventListener("click", (event) => {
   navLinks[0].click();
 });
 
-// ---------- Scroll: navy fades to white, and the stacked cards shrink back ----------
+// ---------- Scroll: navy fades to white, and the deck of work cards deals itself out ----------
 const hero = document.getElementById("home");
 const about = document.getElementById("about");
-const stackCards = [...document.querySelectorAll(".stack-item .yarn-card")];
+const work = document.getElementById("work");
+const deckPin = work.querySelector(".deck-pin");
+const deckCards = [...work.querySelectorAll(".stack-item")];
+const DECK_END = deckCards.length - 1 + 0.35; // the last card rests a moment before the page moves on
+work.style.setProperty("--cards", DECK_END);
+deckCards.forEach((card, i) => card.style.setProperty("--z", deckCards.length - i));
+
+const shortScreen = window.matchMedia("(max-height: 619px)");
+const setDeck = () => work.classList.toggle("is-deck", !reduceMotion.matches && !shortScreen.matches);
+setDeck();
 let scrollFrame = 0;
 
 const onScroll = () => {
@@ -73,15 +82,16 @@ const onScroll = () => {
   root.classList.toggle("is-light", fade > 0.5);
   glassbar.classList.toggle("is-scrolled", y > 8);
 
-  // Each card shrinks and dims as the next one slides over it
-  if (reduceMotion.matches) return;
-  stackCards.forEach((card, i) => {
-    const next = stackCards[i + 1];
-    if (!next) return;
-    const gap = next.getBoundingClientRect().top - card.getBoundingClientRect().top;
-    const covered = clamp01(1 - gap / (window.innerHeight * 0.7));
-    card.style.setProperty("--s", (1 - 0.06 * covered).toFixed(4));
-    card.style.setProperty("--b", (1 - 0.18 * covered).toFixed(4));
+  // Deck position: 0 = first card in front, 1 = second… Each card rests flat before and after it moves
+  if (!work.classList.contains("is-deck")) return;
+  const raw = clamp01((y - work.offsetTop) / (work.offsetHeight - deckPin.offsetHeight)) * DECK_END;
+  const at = Math.min(deckCards.length - 1, Math.floor(raw) + clamp01((raw % 1 - 0.15) / 0.7));
+  deckCards.forEach((card, i) => {
+    const lift = clamp01(at - i);
+    card.style.setProperty("--depth", Math.max(0, i - at).toFixed(4));
+    card.style.setProperty("--lift", lift.toFixed(4));
+    card.classList.toggle("is-lifting", lift > 0);
+    card.classList.toggle("is-gone", lift === 1);
   });
 };
 
@@ -90,7 +100,19 @@ const queueScroll = () => {
 };
 window.addEventListener("scroll", queueScroll, { passive: true });
 window.addEventListener("resize", queueScroll);
+[reduceMotion, shortScreen].forEach((query) => query.addEventListener("change", () => {
+  setDeck();
+  queueScroll();
+}));
 onScroll();
+
+// Tabbing to a card that's buried or already dealt brings it to the front
+deckCards.forEach((card, i) => card.addEventListener("focusin", (event) => {
+  if (!work.classList.contains("is-deck") || !event.target.matches(":focus-visible")) return;
+  const travel = work.offsetHeight - deckPin.offsetHeight;
+  // Next frame, so it wins over the browser's own scroll-to-focus
+  requestAnimationFrame(() => window.scrollTo({ top: Math.ceil(work.offsetTop + (i / DECK_END) * travel), behavior: "auto" }));
+}));
 
 // ---------- Tuk-tuk mini-game (in the crochet frame) ----------
 const game = document.querySelector(".game");

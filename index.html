@@ -76,9 +76,10 @@
     </section>
 
     <section id="work" class="work" aria-labelledby="work-title">
+      <div class="deck-pin">
       <h2 id="work-title" class="block-title">What I have been working on…</h2>
 
-      <!-- Stacked cards: each one sticks, and the ones underneath shrink back as the next slides over -->
+      <!-- A pinned deck: scrolling tips the front card back and lifts it off, revealing the next (script.js) -->
       <ol class="stack">
         <li class="stack-item">
           <article class="yarn-card">
@@ -90,7 +91,7 @@
               <p class="yarn-kicker">Tech for Kids Academy · Product &amp; Growth</p>
               <h3 class="yarn-title">Growing an edtech platform in Phnom Penh</h3>
               <p class="yarn-text"><strong>1,300+</strong> members in 3 months.</p>
-              <a class="flower-btn" href="work/tech-for-kids.html" aria-label="Read the Tech for Kids case study"></a>
+              <a class="card-link" href="work/tech-for-kids.html"><span class="flower-btn" aria-hidden="true"></span><span>Read case study<span class="sr-only">: Tech for Kids</span></span></a>
             </div>
           </article>
         </li>
@@ -104,7 +105,7 @@
               <p class="yarn-kicker">Develop for Good · UX &amp; Accessibility</p>
               <h3 class="yarn-title">Making a nonprofit site readable for everyone</h3>
               <p class="yarn-text">Accessibility score from <strong>75% to 95%</strong>.</p>
-              <a class="flower-btn" href="work/develop-for-good.html" aria-label="Read the Develop for Good case study"></a>
+              <a class="card-link" href="work/develop-for-good.html"><span class="flower-btn" aria-hidden="true"></span><span>Read case study<span class="sr-only">: Develop for Good</span></span></a>
             </div>
           </article>
         </li>
@@ -114,18 +115,19 @@
               <picture>
                 <source type="image/webp" srcset="assets/desk/desk-base-1000.webp" />
                 <img src="assets/desk/desk-base.png" width="2000" height="1533" loading="lazy" decoding="async"
-                  alt="Illustrated desk with a phone running PharmaSnap, a laptop, a notebook and a cup of matcha." />
+                  alt="Illustrated desk seen from above, with a laptop, headphones and a plant." />
               </picture>
             </div>
             <div class="yarn-body">
               <p class="yarn-kicker">Featured · AI · React &amp; Firebase</p>
               <h3 class="yarn-title">PharmaSnap: inventory for a one-person pharmacy rush</h3>
               <p class="yarn-text">Built for my sister's pharmacy. Piloting now.</p>
-              <a class="flower-btn" href="work/pharmasnap.html" aria-label="Read the PharmaSnap case study"></a>
+              <a class="card-link" href="work/pharmasnap.html"><span class="flower-btn" aria-hidden="true"></span><span>Read case study<span class="sr-only">: PharmaSnap</span></span></a>
             </div>
           </article>
         </li>
       </ol>
+      </div>
     </section>
 
     <section id="about" class="about" aria-labelledby="about-title">
@@ -151,7 +153,7 @@
             <li class="is-past"><span>prev @ Tech for Kids Academy</span> AI &amp; Innovation Fellow</li>
             <li class="is-past"><span>prev @ Develop for Good</span> Designer</li>
           </ul>
-          <a class="flower-btn" href="#contact" aria-label="Get in touch"></a>
+          <a class="card-link" href="#contact"><span class="flower-btn" aria-hidden="true"></span><span>Get in touch</span></a>
         </div>
       </article>
 
