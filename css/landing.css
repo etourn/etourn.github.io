@@ -402,6 +402,11 @@ body {
   padding-top: 24px;
 }
 
+/* ReanKhmer screenshot: keep the syllable breakdown in view when the sides are cropped */
+.yarn-media .media-shot {
+  object-position: 27% 50%;
+}
+
 .media-todo {
   color: rgb(30 42 94 / 0.5);
   font-family: var(--font-mono);

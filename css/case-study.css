@@ -1,7 +1,8 @@
 /* ==========================================================
    Case study pages — shared template.
-   Tokens and the nav come from nav.css; this replaces style.css
-   (the legacy dark theme) on these pages.
+   Tokens come from nav.css, the glass nav and card fonts from
+   landing.css, so these pages look like the home page:
+   a navy hero band under the glass nav, then a white page.
    ========================================================== */
 
 * {
@@ -11,8 +12,9 @@
 }
 
 body {
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
+  overflow-x: clip;
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.6;
@@ -21,7 +23,7 @@ body {
 .case {
   max-width: 760px;
   margin: 0 auto;
-  padding: 24px clamp(16px, 5vw, 32px) 80px;
+  padding: 0 clamp(16px, 5vw, 32px) 80px;
 }
 
 .case a {
@@ -42,11 +44,40 @@ body {
   min-height: 44px;
 }
 
-/* ---------- hero ---------- */
+/* ---------- glass nav (static here: no scroll fade, so it sits on the navy band) ---------- */
+
+.glassbar {
+  position: absolute;
+}
+
+/* The home page's sliding lens, parked on the current link */
+.glass-links a[aria-current="page"] {
+  background: rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.85),
+    inset 0 -1px 2px rgb(255 255 255 / 0.25),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 6px 18px rgb(0 0 0 / 0.18);
+}
+
+/* ---------- hero: the navy band ---------- */
 
 .case-hero {
-  padding: 24px 0 40px;
-  border-bottom: 2px solid var(--ink);
+  padding: 112px 0 56px;
+  color: var(--white);
+  /* Paints navy edge to edge, past the reading column, without a sideways scroll */
+  border-image: linear-gradient(var(--navy) 0 0) fill 0 / / 0 100vw;
+}
+
+.case-hero .back-link {
+  color: var(--marigold);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.case-hero a:focus-visible {
+  outline-color: var(--marigold);
 }
 
 .case-hero h1 {
@@ -62,16 +93,25 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 16px 24px;
-  margin-top: 28px;
+  margin-top: 32px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--card-yellow);
+  color: var(--navy);
   font-size: 15px;
+  box-shadow: 0 8px 0 -2px rgb(0 0 0 / 0.35);
 }
 
 .case-facts dt {
-  color: var(--graphite);
+  font-family: var(--font-mono);
   font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
+.case-facts dd {
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .key-number {
@@ -80,20 +120,129 @@ body {
   gap: 10px;
   margin-top: 28px;
   padding: 10px 18px;
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: 4px 4px 0 var(--ink);
-  color: var(--graphite);
-  transform: rotate(-1deg);
+  background: var(--card-yellow);
+  border-radius: 12px;
+  box-shadow: 0 8px 0 -2px rgb(0 0 0 / 0.35);
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 15px;
 }
 
 .key-number strong {
-  color: var(--burgundy);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 32px;
   line-height: 1;
+}
+
+/* ---------- split hero: copy and results on the left, the real screens on the right ---------- */
+
+.case-hero--split {
+  position: relative;
+  left: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  width: min(1200px, calc(100vw - 48px));
+  padding-bottom: 72px;
+  translate: -50% 0;
+}
+
+.case-kicker,
+.case-label {
+  margin-top: 28px;
+  color: var(--marigold);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.case-hero--split h1 {
+  margin-top: 8px;
+  font-size: clamp(36px, 4.6vw, 56px);
+}
+
+.case-lede {
+  margin-top: 18px;
+  max-width: 34ch;
+  font-size: 19px;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.case-label {
+  margin-top: 32px;
+  text-transform: uppercase;
+}
+
+.case-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-left: 1.2em;
+  font-size: 17px;
+}
+
+.case-results li::marker {
+  color: var(--marigold);
+}
+
+.case-facts--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 32px;
+  padding: 18px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 0;
+  background: none;
+  color: var(--white);
+  box-shadow: none;
+}
+
+.case-facts--inline dt {
+  color: rgb(255 255 255 / 0.65);
+  opacity: 1;
+}
+
+/* Two real screens, one tucked behind the other */
+.hero-shots {
+  position: relative;
+  aspect-ratio: 1600 / 1300;
+}
+
+.hero-shot {
+  position: absolute;
+  width: 82%;
+  height: auto;
+  border: 3px solid var(--white);
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.35);
+}
+
+.hero-shot--back {
+  top: 0;
+  right: 0;
+  opacity: 0.9;
+  rotate: 2deg;
+}
+
+.hero-shot--front {
+  bottom: 0;
+  left: 0;
+  border-color: var(--card-yellow);
+  rotate: -2deg;
+}
+
+@media (max-width: 899px) {
+  .case-hero--split {
+    grid-template-columns: 1fr;
+    left: 0;
+    width: 100%;
+    translate: none;
+  }
 }
 
 /* ---------- body sections ---------- */
@@ -109,6 +258,34 @@ body {
   font-size: 28px;
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+/* Label + a headline that states the finding, key phrases marked like a highlighter */
+.section-label {
+  color: var(--burgundy);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-section--lead {
+  padding-top: 72px;
+}
+
+.case-section--lead h2 {
+  margin: 10px 0 20px;
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.15;
+}
+
+.case-section h2 mark {
+  padding: 0 0.08em;
+  background: linear-gradient(transparent 58%, rgb(242 201 76 / 0.6) 58%);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .case-section p + p,
@@ -171,6 +348,92 @@ body {
   line-height: 1.2;
 }
 
+/* Real screenshots, between paragraphs */
+.case-shot,
+.case-section p + .visual-slot {
+  margin: 24px 0 32px;
+}
+
+.case-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--navy);
+  border-radius: 16px;
+}
+
+.case-shot figcaption {
+  margin-top: 10px;
+  color: var(--graphite);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* Before / after, side by side and wider than the text so both screens are readable */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  position: relative;
+  left: 50%;
+  width: min(1200px, calc(100vw - 48px));
+  margin: 28px 0 8px;
+  translate: -50% 0;
+}
+
+.compare .case-shot {
+  margin: 0;
+}
+
+.case-shot figcaption strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 699px) {
+  .compare {
+    grid-template-columns: 1fr;
+    width: 100%;
+    left: 0;
+    translate: none;
+  }
+}
+
+/* A diagram: wider than the text so its labels stay readable, no frame */
+.case-shot--wide {
+  position: relative;
+  left: 50%;
+  width: min(1100px, calc(100vw - 48px));
+  translate: -50% 0;
+}
+
+.case-shot--wide img {
+  border: 0;
+  border-radius: 0;
+}
+
+/* A live prototype, framed like the screenshots */
+.case-proto {
+  margin: 24px 0 32px;
+}
+
+.case-proto iframe {
+  display: block;
+  width: 100%;
+  height: 880px;
+  border: 3px solid var(--navy);
+  border-radius: 16px;
+  background: #fafaf7;
+}
+
+.case-proto figcaption {
+  margin-top: 10px;
+  color: var(--graphite);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
 .coming-soon {
   margin-top: 40px;
   font-family: var(--font-hand);
@@ -191,6 +454,9 @@ body {
 }
 
 .case-next a {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -201,4 +467,14 @@ body {
   color: var(--graphite);
   font-size: 14px;
   text-align: center;
+}
+
+/* Text for screen readers only (style.css, which has it, isn't loaded here) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

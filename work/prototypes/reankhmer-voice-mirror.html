@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khmer speaking practice</title>
+<meta name="claude:search" content="Clickable prototype of a Khmer pronunciation practice screen. A learner hears a word, records it, compares two waveforms and fills a two-part mastery bar across three words. Navy and white app screen with a control that sets whether the next recording is clear or not quite. Also a language learning app mock-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#141d47;--mu:#555b6e;--blue:#2f49d1;--tint:#f3f4fa;--line:#dcdee8;--ok:#22583f;--okbg:#e5f2ea;--am:#7a4a06;--ambg:#fdf0d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#fafaf7;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:600 16px/1.2 Inter,system-ui,sans-serif;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1:focus{outline:none}
+h1,p{margin:0}
+svg{width:1.1em;height:1.1em;vertical-align:-.2em;flex:none}
+.mu{color:var(--mu)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:var(--ink);color:#fff;padding:10px 16px;justify-content:center;font-size:14px}
+.demo button{background:none;border-color:#6d77a8;font-size:14px;color:#fff}
+.demo button:hover{border-color:#fff}
+.demo button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.demo :focus-visible{outline-color:#fff}
+.seg{display:flex;gap:6px}
+main{max-width:620px;margin:0 auto;padding:24px 16px 40px}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps i{flex:1;height:8px;border-radius:9px;background:#e0e2ec}
+.steps i.on{background:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.in{padding:clamp(20px,5vw,32px)}
+.ft{display:flex;flex-wrap:wrap;gap:12px;background:var(--tint);border-top:1px solid var(--line);padding:18px clamp(20px,5vw,32px)}
+.ft button{flex:1 1 180px;min-height:60px;font-size:18px;border:2px solid var(--ink)}
+.ft .p{background:var(--ink);color:#fff}
+.ft .p:hover{background:#26346f}
+.kh{font:700 clamp(40px,11vw,60px)/1.6 'Noto Sans Khmer',sans-serif}
+.ro{font-size:22px;color:var(--blue);font-weight:500}
+.play{width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;padding:0;font-size:22px}
+.play:hover{background:#26346f}
+.speed{background:var(--tint);border-radius:12px;padding:4px;gap:2px;margin-left:auto}
+.speed button{border-color:transparent;background:none;padding:6px 10px;font-size:14px}
+.speed button[aria-pressed=true]{background:#fff;border-color:var(--line)}
+.g{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.w{display:flex;align-items:center;justify-content:center;gap:3px;height:58px;border-radius:12px;background:var(--tint)}
+.w i{width:4px;border-radius:2px;background:#9aa1c4}
+.w i.on{background:var(--blue)}
+.w.weak{background:var(--ambg)}.w.weak i{background:#c98a2b}.w.weak i.on{background:var(--am)}
+.tag{border-radius:99px;padding:7px 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.clear{background:var(--okbg);color:var(--ok)}.miss{background:var(--ambg);color:var(--am)}
+.bar{display:flex;gap:8px;margin:24px 0 8px}
+.bar span{flex:1;height:14px;border-radius:9px;background:#e0e2ec;overflow:hidden}
+.bar b{display:block;height:100%;border-radius:9px;background:var(--blue);transform-origin:left}
+.bar b.new{animation:fill 1.1s .35s cubic-bezier(.3,.7,.2,1) both}
+@keyframes fill{from{transform:scaleX(0)}}
+.live{height:130px;gap:6px;background:#eef1fd;margin-top:20px}
+.live i{width:7px;height:90px;border-radius:4px;background:var(--blue);animation:v .7s ease-in-out infinite alternate}
+@keyframes v{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+.keys{justify-content:center;font-size:14px;margin-top:16px;gap:8px 18px}
+kbd{font:600 13px Inter,sans-serif;border:1px solid #c5c8d8;border-radius:6px;padding:2px 8px;background:#fff;color:var(--ink)}
+.sum{padding:16px 0;border-top:1px solid var(--line);justify-content:space-between}
+@media(hover:none){.keys{display:none}}
+</style>
+<div class="demo row">
+  <span>Prototype: next recording is</span>
+  <div class="seg"><button id="d-clear" data-a="mode" data-v="clear">Clear</button><button id="d-miss" data-a="mode" data-v="miss">Not quite</button></div>
+  <button id="d-reset" data-a="reset">Restart</button>
+</div>
+<main>
+  <div class="steps" id="steps" role="img"></div>
+  <div class="card" id="app"></div>
+  <div class="row keys mu"><span><kbd>Space</kbd> record</span><span><kbd>R</kbd> replay</span><span><kbd>Enter</kbd> next word</span></div>
+  <p class="mu" style="text-align:center;font-size:14px;margin-top:16px">Audio, scoring and waveforms are simulated.</p>
+</main>
+<script>
+{
+const words=[
+ {kh:'អរគុណ',en:'Thank you',s:['ar','kun'],weak:1,tip:'Your “kun” was too short. Try holding the vowel.'},
+ {kh:'សួស្តី',en:'Hello',s:['suo','sdei'],weak:1,tip:'The start of “sdei” got lost. Say the s and d together.'},
+ {kh:'ញ៉ាំបាយ',en:'Eat a meal',s:['nyam','bai'],weak:0,tip:'Your “nyam” ended early. Close your lips on the m.'}
+];
+const waves=[[10,22,36,42,38,34,26,16,8],[14,36,44,40,38,32,28,20,10]];
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={play:ic('<path d="M7 4v16l13-8z" fill="currentColor"/>'),mic:ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),next:ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),ok:ic('<path d="M5 12l5 5L19 7"/>'),stop:ic('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>')};
+const fresh=()=>({view:'listen',q:[0,1,2,0,1,2],clears:[0,0,0],counted:false,isNew:false,mode:'clear',speed:1,res:'clear'});
+const $=s=>document.querySelector(s),app=$('#app');
+let st=fresh(),timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const stop=()=>{timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.w i.on').forEach(e=>e.classList.remove('on'))};
+const word=()=>words[st.q[0]];
+
+const wave=(who,k)=>{
+  const weak=who==='you'&&st.res==='miss'&&k===word().weak;
+  const h=who==='native'?waves[k]:weak?waves[k].slice(0,5).map(x=>x*.6):waves[k].map((x,i)=>x*(i%2?.88:.96));
+  return `<div class="w ${weak?'weak':''}" data-w="${who}${k}">${h.map(x=>`<i style="height:${Math.round(x)}px"></i>`).join('')}</div>`;
+};
+const syl=()=>word().s.map((s,k)=>`<button id="syl${k}" data-a="syl" data-v="${k}" aria-label="Play ${s}">${I.play} ${s}</button>`).join('');
+const bar=(n,anim)=>`<div class="bar" role="img" aria-label="${n} of 2 clear rounds">${[0,1].map(i=>`<span>${i<n?`<b class="${anim&&i===n-1?'new':''}"></b>`:''}</span>`).join('')}</div>`;
+const top_=tag=>`<div class="row" style="justify-content:space-between"><div><div class="kh" lang="km">${word().kh}</div><div class="ro">${word().s.join('-')}</div><div class="mu">${word().en}</div></div>${tag}</div>`;
+
+const views={
+ listen:()=>`<div class="in"><h1 tabindex="-1" style="font-size:16px;font-weight:600;color:var(--mu)">Listen, then say it</h1>${top_('')}
+  <div class="row" style="margin:20px 0"><button class="play" id="play" data-a="native" aria-label="Play native speaker">${I.play}</button><b style="font-weight:600">Native speaker</b>
+  <div class="seg speed" role="group" aria-label="Speed">${[.5,.75,1].map(v=>`<button id="sp${v*100}" data-a="speed" data-v="${v}" aria-pressed="${st.speed===v}">${v}×</button>`).join('')}</div></div>
+  <div class="g" style="grid-template-columns:repeat(2,minmax(0,1fr))">${wave('native',0)}${wave('native',1)}${syl()}</div></div>
+  <div class="ft"><button class="p" id="rec" data-a="rec">${I.mic} Record</button></div>`,
+ rec:()=>`<div class="in">${top_('')}<h1 tabindex="-1" style="font-size:20px;margin-top:20px">Listening…</h1>
+  <div class="w live" aria-hidden="true">${Array.from({length:19},(_,i)=>`<i style="animation-delay:-${(i*37%70)/50}s"></i>`).join('')}</div></div>
+  <div class="ft"><button class="p" id="stop" data-a="done">${I.stop} Stop</button></div>`,
+ result:()=>{
+  const n=st.clears[st.q[0]],ok=st.res==='clear',won=ok&&n===2&&st.isNew;
+  const tag=ok?`<span class="tag clear">${I.ok} Clear</span>`:'<span class="tag miss">Not quite</span>';
+  const again=`<button id="again" data-a="rec" class="${ok?'':'p'}">${I.mic} Say it again</button>`;
+  const nx=ok||st.counted?`<button id="next" data-a="next" class="${ok?'p':''}">${st.clears.every(c=>c===2)?'Finish':'Next word'} ${I.next}</button>`:`<button id="skip" data-a="skip">Come back later</button>`;
+  return `<div class="in">${top_(tag)}
+  <div class="g" style="margin-top:20px"><span></span>${syl()}<span class="mu">Native</span>${wave('native',0)}${wave('native',1)}<span class="mu">You</span>${wave('you',0)}${wave('you',1)}</div>
+  <h1 tabindex="-1" style="font-size:18px;line-height:1.4;font-weight:600;margin-top:18px">${won?'Mastered! Both sounds came out clear.':ok?'Both sounds came out clear.':word().tip}</h1>
+  ${bar(n,ok&&st.isNew)}<p class="mu">${n===2?`You’ve mastered “${word().en}”`:n===1?'One more clear round to master this word':'Two clear rounds to master this word'}</p></div>
+  <div class="ft">${again}${nx}</div>`},
+ end:()=>`<div class="in"><h1 tabindex="-1" style="font-size:34px;line-height:1.1;letter-spacing:-.02em">Three words mastered</h1><p class="mu" style="margin:8px 0 22px">You said each one clearly twice.</p>
+  ${words.map(w=>`<div class="row sum"><div><span class="kh" style="font-size:28px" lang="km">${w.kh}</span><div class="mu">${w.s.join('-')}, ${w.en.toLowerCase()}</div></div><span class="tag clear">${I.ok} Mastered</span></div>`).join('')}</div>
+  <div class="ft"><button class="p" id="over" data-a="reset">Practice again</button></div>`
+};
+const chrome=()=>{
+  const d=st.clears.reduce((a,b)=>a+b,0);
+  $('#steps').innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<d?'on':''}"></i>`).join('');
+  $('#steps').setAttribute('aria-label',`${d} of 6 rounds done`);
+  document.querySelectorAll('[data-a=mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.mode));
+};
+const show=(v,focus=true)=>{stop();st.view=v;app.innerHTML=views[v]();chrome();if(focus)app.querySelector('h1').focus({preventScroll:true});if(v==='rec')later(act.done,2600)};
+const run=keys=>{stop();let t=0;keys.forEach(k=>{document.querySelectorAll(`[data-w=${k}] i`).forEach(b=>{t+=70/st.speed;later(()=>b.classList.add('on'),t)});t+=180;const end=t;later(()=>document.querySelectorAll(`[data-w=${k}] i`).forEach(b=>b.classList.remove('on')),end+250)})};
+const act={
+ native:()=>run(['native0','native1']),
+ syl:k=>run(st.view==='result'?['native'+k,'you'+k]:['native'+k]),
+ speed:v=>{st.speed=+v;document.querySelectorAll('[data-a=speed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));run(['native0','native1'])},
+ rec:()=>show('rec'),
+ done:()=>{st.res=st.mode;st.isNew=false;if(st.res==='clear'&&!st.counted){st.counted=st.isNew=true;st.clears[st.q[0]]++}show('result')},
+ next:()=>{st.q.shift();st.counted=false;show(st.q.length?'listen':'end')},
+ skip:()=>{st.q.push(st.q.shift());st.counted=false;show('listen')},
+ mode:v=>{st.mode=v;chrome()},
+ reset:()=>{st=fresh();show('listen')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b.dataset.v)});
+document.addEventListener('keydown',e=>{
+  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+  const onBtn=e.target.closest?.('button');
+  if(e.key.toLowerCase()==='r'&&(st.view==='listen'||st.view==='result'))act.native();
+  else if(e.key===' '&&!onBtn&&st.view!=='end'){e.preventDefault();st.view==='rec'?act.done():act.rec()}
+  else if(e.key==='Enter'&&!onBtn)$('#next')?.click();
+});
+const start=d=>{if(d?.q){st=d;st.isNew=false}show(st.view==='rec'?'listen':st.view,false)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
